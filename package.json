@@ -1,0 +1,10 @@
+{
+  "name": "isp-green",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["apps/*"],
+  "scripts": {
+    "dev": "npm run dev --workspace @isp-green/api & npm run dev --workspace @isp-green/web",
+    "build": "npm run build --workspace @isp-green/api && npm run build --workspace @isp-green/web"
+  }
+}
