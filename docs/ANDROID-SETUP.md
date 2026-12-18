@@ -34,7 +34,7 @@ docker compose ps
 docker compose logs --tail=100
 ```
 
-The dashboard should respond at http://YOUR_VPS_IP:3000 and the API health check at http://YOUR_VPS_IP:4000/health only if the firewall allows those ports. For an internet-facing VPS, do not leave these development ports publicly open; the next deployment phase will put the app behind HTTPS with a reverse proxy and restrict direct service access.
+The Docker Compose configuration binds the web and API ports to 127.0.0.1 on the VPS, so they are not publicly reachable. For a quick private test, create SSH tunnels from your Android SSH app for local ports 3000 and 4000 to the same remote ports, then open http://127.0.0.1:3000 and http://127.0.0.1:4000/health on the phone if that SSH app supports local port forwarding. Do not change the bindings or open these ports to the internet. Public access will be configured later through a reverse proxy with HTTPS.
 
 ## 5. Stop or update
 ```bash
