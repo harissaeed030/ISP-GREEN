@@ -1,46 +1,48 @@
 # ISP-GREEN
 
-ISP-GREEN is an ISP operations platform planned for networks with up to 1,000 subscribers.
+ISP-GREEN is an ISP operations platform foundation for networks with up to 1,000 subscribers.
+
+## Current scaffold
+- **Web:** Next.js + React + TypeScript (apps/web)
+- **API:** Node.js + Express + TypeScript (apps/api)
+- **Database:** PostgreSQL 16
+- **Local orchestration:** Docker Compose
+
+The dashboard is a starter UI and the API currently exposes GET /health and GET /api/v1. Customer management, authentication, billing, and network integrations are not implemented yet.
+
+## Run locally with Docker
+Requirements: Docker Engine and the Docker Compose plugin.
+1. Copy .env.example to .env.
+2. Set POSTGRES_PASSWORD in .env to a long, unique password.
+3. Run docker compose up --build -d.
+4. Open the dashboard at http://localhost:3000.
+5. Check API health at http://localhost:4000/health.
+6. Stop with docker compose down. To keep database data, do not add -v.
+
+The database port is bound to localhost only. Do not expose PostgreSQL publicly.
+
+## Android workflow
+See [Android setup guide](docs/ANDROID-SETUP.md) for the phone-based GitHub and VPS workflow.
 
 ## Planned capabilities
-
 - Subscriber, service, package, and connection management
 - Recurring billing, invoices, payments, and overdue tracking
-- MikroTik RouterOS integration and PPPoE account lifecycle
-- FreeRADIUS authentication/accounting integration
-- HSGQ-G04R OLT and Huawei ONT management (subject to verified device/API support)
-- GenieACS / TR-069 device management
-- WhatsApp payment reminders through an approved provider
-- Customer self-service portal and responsive mobile experience
-- Support workflows and an AI-assisted help agent
+- MikroTik RouterOS and PPPoE lifecycle
+- FreeRADIUS authentication/accounting
+- HSGQ-G04R OLT and Huawei ONT integration, subject to verified firmware/API support
+- GenieACS / TR-069
+- WhatsApp reminders through an approved provider
+- Customer portal and AI-assisted support
 
-## Project status
+## Safety and deployment
+- Work on development; keep main stable.
+- Never commit API keys, passwords, customer credentials, or real subscriber data.
+- Test with mocks and a lab network before any production router/OLT connection.
+- Production VPS setup requires firewalling, HTTPS, backups, monitoring, and restricted admin access.
 
-This repository is at the planning/foundation stage. The current development branch contains the initial project plan; production-ready integrations have **not** been implemented or verified yet.
+## Project documents
+- [Roadmap](docs/ROADMAP.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Android setup](docs/ANDROID-SETUP.md)
 
-## Proposed architecture
-
-- Web app: Next.js + TypeScript (responsive web/PWA)
-- API: Node.js + TypeScript service
-- Database: PostgreSQL
-- Background jobs/cache: Redis
-- Network services: FreeRADIUS and GenieACS, integrated through documented APIs
-- Deployment: Docker Compose for development; hardened server deployment for production
-
-The stack is a proposal for the first implementation phase and may be adjusted after the first technical review.
-
-## Development safety
-
-1. Work on feature branches; keep `main` stable.
-2. Never commit secrets, API keys, customer credentials, or real subscriber data.
-3. Use mock adapters and a lab network before connecting production routers or OLTs.
-4. Require tests and human review before merging or deploying.
-5. Treat billing, access control, and network provisioning as security-sensitive.
-
-## Getting started
-
-See [Development roadmap](docs/ROADMAP.md) and [Architecture notes](docs/ARCHITECTURE.md).
-
-## Status
-
-Planning and repository foundation only. No claim is made that hardware integrations, billing, or production deployment are complete.
+**Status:** runnable starter scaffold committed; not yet a production ISP management system.
