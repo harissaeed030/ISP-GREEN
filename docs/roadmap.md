@@ -4,18 +4,18 @@
 - [x] Repository and Next.js/TypeScript starter
 - [x] Responsive operations dashboard shell with honest placeholder metrics
 - [x] Architecture and security boundary documentation
-- [ ] CI, lint, typecheck and production build verification
+- [x] CI (typecheck, tests, build)
 
 ## Identity and data
-- [ ] PostgreSQL schema and migrations
-- [ ] Administrator authentication, MFA-ready policy and server-side RBAC
-- [ ] Customer authentication and strict per-customer data isolation
-- [ ] Audit events and local-only seed data
+- [x] Versioned schema migrations (SQLite for now; PostgreSQL deferred — see docs/status.md)
+- [x] Owner authentication + server-side RBAC (MFA still pending)
+- [x] Customer authentication and per-customer data isolation (tested)
+- [x] Audit events (seed data intentionally none; owner created via script)
 
 ## ISP operations
-- [ ] Customer profiles, packages, subscriptions and service lifecycle
-- [ ] Billing, invoices, payments, receipts and due tracking
-- [ ] Customer portal and support tickets
+- [x] Customer profiles, packages, status lifecycle (subscriptions/proration pending)
+- [x] Billing, invoices, payments, due tracking (receipts/PDF pending)
+- [~] Customer portal done; support tickets pending
 - [ ] MikroTik router inventory and RouterOS adapter
 - [ ] FreeRADIUS provisioning and PPPoE session views
 - [ ] NMS polling, device health, traffic and alerts

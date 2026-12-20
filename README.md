@@ -14,17 +14,21 @@ An advanced ISP management platform with an owner-only operations console and a 
 - WhatsApp Business notifications and AI-assisted support.
 - Responsive web application, with Android client planned.
 
-## Current foundation
+## Status
+See [docs/status.md](docs/status.md) for exactly what is implemented, tested and still pending.
+
+## Original foundation notes
 The repository contains a Next.js App Router + TypeScript starter, a responsive dashboard shell, environment-variable template, and architecture/roadmap documentation. Dashboard figures are placeholders until real, secured data services are connected. No live network integrations are configured yet.
 
 ## Requirements
-- Node.js 20.9+
+- Node.js 22.13+ (uses built-in `node:sqlite`)
 - npm 10+
 
 ## Run locally
 ```bash
 npm install
-cp .env.example .env.local
+cp .env.example .env.local   # set DATA_ENCRYPTION_KEY
+OWNER_EMAIL=you@example.com OWNER_PASSWORD='long-Passw0rd-here' npm run create-owner
 npm run dev
 ```
 Open http://localhost:3000.
@@ -32,6 +36,7 @@ Open http://localhost:3000.
 ## Checks
 ```bash
 npm run typecheck
+npm test
 npm run build
 ```
 

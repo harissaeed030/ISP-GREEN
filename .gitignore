@@ -6,3 +6,9 @@ out
 !.env.example
 *.log
 coverage
+data
+*.db
+*.db-wal
+*.db-shm
+backups
+tsconfig.tsbuildinfo
